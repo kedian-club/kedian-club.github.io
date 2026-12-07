@@ -853,6 +853,7 @@ body:has(.kd-mobile-toc[open]) { overflow: hidden; }
 .kd-profile-contact-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kd-profile-divider { height: 1px; margin: 1.25rem 0; background: var(--kd-border); }
 .kd-profile-article-title, .md-typeset .kd-profile-article-title { margin: 0 0 .65rem; color: inherit; font-size: .85rem; font-weight: 700; }
+.kd-profile-bio { font-size: .85rem; line-height: 1.65; }
 .kd-profile-articles, .md-typeset .kd-profile-articles { display: grid; gap: .15rem; padding: 0; margin: 0; list-style: none; }
 .kd-profile-articles li { margin: 0; }
 .kd-profile-articles a { display: block; padding: .4rem .55rem; border-radius: .45rem; color: var(--md-typeset-a-color); font-size: .75rem; text-decoration: none; }
