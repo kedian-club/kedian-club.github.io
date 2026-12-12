@@ -47,11 +47,11 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/community.css?v=4">
+      <link rel="stylesheet" href="../../../assets/stylesheets/community.css?v=5">
     
       <link rel="stylesheet" href="../../../assets/fonts/lxgw-wenkai-screen/font.css">
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/extra.css?v=24">
+      <link rel="stylesheet" href="../../../assets/stylesheets/extra.css?v=25">
     
       <link rel="stylesheet" href="../../../assets/stylesheets/motion.css?v=3">
     
@@ -393,7 +393,11 @@
     <video muted loop playsinline preload="none" poster="../../../assets/media/reading-background-light-pexels.jpg" data-light-poster="../../../assets/media/reading-background-light-pexels.jpg" data-src="../../../assets/media/reading-background-light-pexels.mp4" data-dark-src="../../../assets/media/reading-background.mp4" tabindex="-1"></video>
   </div>
   
-  <button class="kd-background-toggle" type="button" hidden>暂停背景</button>
+  <button class="kd-background-toggle kd-reading-tool" type="button" hidden>
+    <span aria-hidden="true" class="kd-play-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m-2 14.5 6-4.5-6-4.5z"/></svg></span>
+    <span aria-hidden="true" class="kd-pause-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 16V8h2v8zm-4 0V8h2v8zm3-14a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8 8 8 0 0 0-8-8"/></svg></span>
+    <span class="kd-background-label">播放背景</span>
+  </button>
 
       
         
@@ -2216,8 +2220,8 @@
     
     
     
-      <button class="kd-mobile-toc-open" type="button" aria-haspopup="dialog" aria-controls="kd-mobile-toc" hidden>
-        <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg></span>本页目录
+      <button class="kd-mobile-toc-open kd-reading-tool" aria-label="本页目录" title="本页目录" type="button" aria-haspopup="dialog" aria-controls="kd-mobile-toc" hidden>
+        <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg></span>
       </button>
       <dialog class="kd-mobile-toc" id="kd-mobile-toc" aria-labelledby="kd-mobile-toc-title">
         <header class="kd-mobile-toc__header">
@@ -3243,7 +3247,7 @@ Xilinx的型号为xc7s6ftgb196-1。<br />
 注意引脚约束时 SEGA 为高位，即 [7] 位；可以使用官方给的那份，那份中 SEGA 为低位，笔者当时没注意去看官方给的资料。</p>
 </blockquote>
 <p>下图是官方给的数码管图：</p>
-<p><img alt="数码管图" src="../../../assets/images/FPGA/%E6%95%B0%E7%A0%81%E7%AE%A1%E5%9B%BE.png" /></p>
+<p><img width="1137" height="422" loading="eager" alt="数码管图" src="../../../assets/images/FPGA/%E6%95%B0%E7%A0%81%E7%AE%A1%E5%9B%BE.png" /></p>
 <blockquote>
 <p><strong>引脚定义</strong> <br />
 disp_num 输入 32 位数字，blank_en 为灭零控制信号，piont_en 为小数点控制信号。<strong>再次强调：笔者定义的 SEG 与官方给的段码表是反的。</strong></p>
@@ -5038,9 +5042,9 @@ disp_num 输入 32 位数字，blank_en 为灭零控制信号，piont_en 为小�
 <h2 id="eepromat24c02">一、EEPROM（AT24C02）<a class="headerlink" href="#eepromat24c02" title="Permanent link">&para;</a></h2>
 <h3 id="_12">关于地址部分<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <p>IIC 地址如何获取：</p>
-<p><img alt="AT24C02手册" src="../../../assets/images/FPGA/AT24C02%E6%89%8B%E5%86%8C.png" /></p>
+<p><img width="946" height="406" loading="lazy" alt="AT24C02手册" src="../../../assets/images/FPGA/AT24C02%E6%89%8B%E5%86%8C.png" /></p>
 <p>由上图可知地址为 1010XXX，剩下的三位为自定义位，要看引脚：</p>
-<p><img alt="AT24C02电路图" src="../../../assets/images/FPGA/AT24C02%E7%94%B5%E8%B7%AF%E5%9B%BE.png" /></p>
+<p><img width="981" height="518" loading="lazy" alt="AT24C02电路图" src="../../../assets/images/FPGA/AT24C02%E7%94%B5%E8%B7%AF%E5%9B%BE.png" /></p>
 <p>由图可知剩下的两个引脚为 000，所以地址为 1010_000。</p>
 <h3 id="_13">源码部分<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <p>由于这个现象不怎么好看，请跳转到综合练习的 <a href="#at24c02">按键+数码管+AT24C02</a> 部分来学习。这个部分不好作为模块来书写，很多东西直接线网数据相连没啥意义。</p>
@@ -5057,7 +5061,7 @@ disp_num 输入 32 位数字，blank_en 为灭零控制信号，piont_en 为小�
 <p><mark>报警相关</mark></p>
 <p><strong>迟滞 (Hysteresis)</strong></p>
 <p><strong>高限 (High Limit)</strong> -&gt; <strong>报警/自检点比较器 (Alert/Self-Point Comparator)</strong> &lt;- <strong>低限 (Low Limit)</strong></p>
-<p><img alt="框图" src="../../../assets/images/FPGA/ADC%E6%A1%86%E5%9B%BE%E5%8E%9F%E5%9B%BE.png" /></p>
+<p><img width="834" height="756" loading="lazy" alt="框图" src="../../../assets/images/FPGA/ADC%E6%A1%86%E5%9B%BE%E5%8E%9F%E5%9B%BE.png" /></p>
 <p>通过访问地址就可以获取数值了，器件的地址是 1010100（在数据手册 24 页最下面）。</p>
 <h3 id="_15">源码<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
 <div class="language-verilog highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">module</span><span class="w"> </span><span class="n">adc</span><span class="w"> </span><span class="p">#</span><span class="w"> </span><span class="p">(</span>
@@ -5182,7 +5186,7 @@ disp_num 输入 32 位数字，blank_en 为灭零控制信号，piont_en 为小�
 <h2 id="dacdac5571idbvr">三、DAC（DAC5571IDBVR）<a class="headerlink" href="#dacdac5571idbvr" title="Permanent link">&para;</a></h2>
 <p>DAC 是基于 DAC5571IDBVR 芯片实现的，也是一款基于 IIC 协议的芯片。</p>
 <h3 id="_17">地址<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
-<p><img alt="DAC地址" src="../../../assets/images/FPGA/DAC%E5%9C%B0%E5%9D%80.png" /></p>
+<p><img width="583" height="121" loading="lazy" alt="DAC地址" src="../../../assets/images/FPGA/DAC%E5%9C%B0%E5%9D%80.png" /></p>
 <p>在原理图中，A0 是直接接地的，所以地址为 1001_100。</p>
 <h3 id="_18">数据<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
 <p>数据也是两个字节，D11:D8 和 D7:D4。</p>
@@ -8503,7 +8507,7 @@ S1向地址0写入数据，S2从该地址读出数据，S3减，S4加，读数�
       
         <script src="../../../assets/javascripts/motion.js?v=3"></script>
       
-        <script src="../../../assets/javascripts/ui.js?v=6"></script>
+        <script src="../../../assets/javascripts/ui.js?v=7"></script>
       
         <script src="../../../assets/javascripts/analytics.js"></script>
       

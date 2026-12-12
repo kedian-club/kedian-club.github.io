@@ -5,53 +5,128 @@
   window.__kdUiReady = true;
 
   let viewer;
-  let viewerImage;
-  let viewerTitle;
   let previousFocus;
+  let gallery = [];
+  let photoIndex = 0;
 
-  function ensureViewer() {
-    if (viewer) return viewer;
-    viewer = document.createElement("dialog");
-    viewer.className = "kd-image-dialog";
-    viewer.setAttribute("aria-labelledby", "kd-image-viewer-title");
-    const bar = document.createElement("div");
-    bar.className = "kd-image-dialog__bar";
-    viewerTitle = document.createElement("p");
-    viewerTitle.id = "kd-image-viewer-title";
-    viewerTitle.className = "kd-image-dialog__title";
-    const closeButton = document.createElement("button");
-    closeButton.type = "button";
-    closeButton.className = "kd-image-dialog__close";
-    closeButton.textContent = "关闭";
-    closeButton.setAttribute("aria-label", "关闭图片预览");
-    closeButton.addEventListener("click", () => viewer.close());
-    bar.append(viewerTitle, closeButton);
-    viewerImage = document.createElement("img");
-    viewerImage.className = "kd-image-dialog__image";
-    viewer.append(bar, viewerImage);
-    viewer.addEventListener("click", (event) => {
-      if (event.target !== viewer) return;
-      const box = viewer.getBoundingClientRect();
-      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) viewer.close();
+  function createViewer() {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'kd-image-dialog';
+    dialog.setAttribute('aria-labelledby', 'kd-image-viewer-title');
+    dialog.innerHTML = `
+      <div class="kd-image-dialog__bar">
+        <p class="kd-image-dialog__title" id="kd-image-viewer-title"></p>
+        <button type="button" class="kd-image-dialog__close" aria-label="关闭图片预览" autofocus>关闭</button>
+      </div>
+      <div class="kd-image-viewport"><img class="kd-image-dialog__image" alt=""></div>
+      <div class="kd-image-tools">
+        <button type="button" data-prev aria-label="上一张图片">←</button>
+        <span aria-live="polite" aria-atomic="true"></span>
+        <button type="button" data-next aria-label="下一张图片">→</button>
+        <button type="button" data-zoom>放大</button>
+      </div>`;
+    const stage = dialog.querySelector('.kd-image-viewport');
+    stage.tabIndex = 0;
+    stage.setAttribute('aria-label', '图片，可在放大后滚动查看');
+    const image = stage.querySelector('img');
+    const title = dialog.querySelector('.kd-image-dialog__title');
+    const count = dialog.querySelector('[aria-live]');
+    const prev = dialog.querySelector('[data-prev]');
+    const next = dialog.querySelector('[data-next]');
+    const zoom = dialog.querySelector('[data-zoom]');
+
+    function fit() {
+      stage.removeAttribute('data-zoomed');
+      image.style.width = '';
+      zoom.textContent = '放大';
+      stage.scrollTo(0, 0);
+    }
+    function toggleZoom(event) {
+      if (stage.hasAttribute('data-zoomed')) return fit();
+      const rect = image.getBoundingClientRect();
+      if (!rect.width) return;
+      const point = event.target === image;
+      const x = point ? (event.clientX - rect.left) / rect.width : .5;
+      const y = point ? (event.clientY - rect.top) / rect.height : .5;
+      image.style.width = Math.round(rect.width * 2.5) + 'px';
+      stage.dataset.zoomed = 'true';
+      zoom.textContent = '适应';
+      stage.scrollTo(image.offsetWidth * x - stage.clientWidth / 2,
+                     image.offsetHeight * y - stage.clientHeight / 2);
+    }
+    function show(index) {
+      if (index < 0 || index >= gallery.length) return;
+      photoIndex = index;
+      const source = gallery[index];
+      fit();
+      const filename = /\.(?:png|jpe?g|webp)$/i.test(source.alt);
+      title.textContent = !source.alt || filename ? '图片预览' : source.alt;
+      title.title = source.alt;
+      image.alt = source.alt;
+      zoom.disabled = true;
+      image.src = source.currentSrc || source.src;
+      if (image.complete && image.naturalWidth) zoom.disabled = false;
+      count.textContent = (index + 1) + ' / ' + gallery.length;
+      prev.hidden = next.hidden = count.hidden = gallery.length === 1;
+      prev.disabled = index === 0;
+      next.disabled = index === gallery.length - 1;
+    }
+    image.addEventListener('error', () => {
+      if (!dialog.open || !image.hasAttribute('src')) return;
+      title.textContent = '图片暂时无法加载';
+      zoom.disabled = true;
     });
-    viewer.addEventListener("close", () => {
-      viewerImage.removeAttribute("src");
-      if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+    image.addEventListener('load', () => { zoom.disabled = false; });
+    prev.onclick = () => show(photoIndex - 1);
+    next.onclick = () => show(photoIndex + 1);
+    image.onclick = zoom.onclick = toggleZoom;
+    dialog.querySelector('.kd-image-dialog__close').onclick = () => dialog.close();
+    dialog.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      if (stage.hasAttribute('data-zoomed')) stage.scrollBy(event.key === 'ArrowLeft' ? -100 : 100, 0);
+      else show(photoIndex + (event.key === 'ArrowLeft' ? -1 : 1));
     });
-    document.body.append(viewer);
-    return viewer;
+    let start;
+    stage.addEventListener('touchstart', event => {
+      start = event.touches.length === 1 && !stage.hasAttribute('data-zoomed') ? event.touches[0] : null;
+    }, {passive: true});
+    stage.addEventListener('touchcancel', () => { start = null; });
+    stage.addEventListener('touchend', event => {
+      if (!start) return;
+      const dx = event.changedTouches[0].clientX - start.clientX;
+      const dy = event.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > Math.max(48, 2 * Math.abs(dy))) show(photoIndex + (dx < 0 ? 1 : -1));
+    }, {passive: true});
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      image.removeAttribute('src');
+      gallery = [];
+      if (previousFocus?.isConnected) previousFocus.focus({preventScroll: true});
+    });
+    document.body.append(dialog);
+    return { dialog, show };
   }
 
   function prepareImage(image) {
-    if (image.dataset.kdZoom || image.closest("a, button, .kd-home, .no-zoom") || image.matches(".twemoji, .emojione, .gemoji, [data-no-zoom]")) return;
-    if (!image.complete) {
+    if (image.dataset.kdZoom || image.closest("a, button, .kd-home, .no-zoom, summary, .kd-profile-heading") || image.matches(".twemoji, .emojione, .gemoji, [data-no-zoom]")) return;
+    // Sized screenshots can join the gallery before lazy loading starts.
+    const width = Number(image.getAttribute("width"));
+    const height = Number(image.getAttribute("height"));
+    if (!image.complete && !(width && height)) {
       if (!image.dataset.kdZoomPending) {
         image.dataset.kdZoomPending = "true";
         image.addEventListener("load", () => prepareImage(image), { once: true });
       }
       return;
     }
-    if (Math.max(image.naturalWidth, image.naturalHeight) < 240) return;
+    if (Math.max(image.naturalWidth || width, image.naturalHeight || height) < 240) return;
     image.dataset.kdZoom = "true";
     const trigger = document.createElement("button");
     trigger.type = "button";
@@ -61,12 +136,11 @@
     image.before(trigger);
     trigger.append(image);
     trigger.addEventListener("click", () => {
-      ensureViewer();
+      viewer ||= createViewer();
       previousFocus = trigger;
-      viewerTitle.textContent = image.alt || "图片预览";
-      viewerImage.alt = image.alt || "";
-      viewerImage.src = image.currentSrc || image.src;
-      viewer.showModal();
+      gallery = [...trigger.closest('.md-content').querySelectorAll('.kd-image-trigger img')];
+      viewer.show(gallery.indexOf(image));
+      viewer.dialog.showModal();
     });
   }
 
@@ -152,6 +226,12 @@
     const mobile = matchMedia('(max-width: 44.984375em)');
     const connection = navigator.connection;
     // Keep the decorative video off the initial loading path.
+    const showState = playing => {
+      toggle.dataset.playing = String(playing);
+      toggle.title = playing ? '暂停背景' : '播放背景';
+      toggle.setAttribute('aria-label', toggle.title);
+      toggle.querySelector('.kd-background-label').textContent = toggle.title;
+    };
     let autoplayReady = false;
     let autoplayTimer;
     let playRequested = false;
@@ -175,16 +255,16 @@
       const slowConnection = connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType);
       if (document.hidden || pausedByUser || (!playRequested && (!autoplayReady || reduced.matches || mobile.matches || slowConnection))) {
         video.pause();
-        toggle.textContent = '播放背景';
+        showState(false);
         return;
       }
       if (!video.getAttribute('src')) video.src = source;
       video.muted = true;
       try {
         await video.play();
-        if (current === generation) toggle.textContent = '暂停背景';
+        if (current === generation) showState(true);
       } catch (_) {
-        if (current === generation) toggle.textContent = '播放背景';
+        if (current === generation) showState(false);
       }
     };
     const clicked = () => {
@@ -322,9 +402,54 @@
     });
   }
 
+  // Measure through the last paragraph, excluding the variable-height comment frame.
+  let progressCleanup;
+  function prepareReadingProgress() {
+    progressCleanup?.();
+    const article = document.querySelector('.md-content__inner');
+    const header = document.querySelector('.md-header');
+    if (!header || !article?.querySelector('.kd-author-byline, .kd-letter') || !window.ResizeObserver) return;
+    const end = article.querySelector('[data-kd-comments]');
+    const bar = document.createElement('div');
+    bar.className = 'kd-reading-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    header.append(bar);
+    let range, frame;
+    const draw = () => {
+      frame = 0;
+      if (!bar.hidden) bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, scrollY / range)) + ')';
+    };
+    const measure = () => {
+      const bottom = end ? end.getBoundingClientRect().top : article.getBoundingClientRect().bottom;
+      range = bottom + scrollY - innerHeight;
+      bar.hidden = range < innerHeight * .5;
+      cancelAnimationFrame(frame);
+      draw();
+    };
+    const scroll = () => { if (!frame && !bar.hidden) frame = requestAnimationFrame(draw); };
+    const observer = new ResizeObserver(measure);
+    observer.observe(article);
+    window.addEventListener('resize', measure);
+    window.addEventListener('scroll', scroll, {passive: true});
+    measure();
+    progressCleanup = () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('scroll', scroll);
+      bar.remove();
+      progressCleanup = null;
+    };
+  }
+
   function enhancePage() {
+    prepareReadingProgress();
     prepareProjectMedia();
     window.kdMotion?.prepare();
+    const palette = document.querySelector('.md-header__option');
+    document.querySelectorAll('.md-container .kd-reading-tool').forEach(tool => {
+      if (palette) palette.before(tool);
+    });
     prepareMobileToc();
     prepareCarousel();
     prepareBackground();
@@ -337,7 +462,7 @@
   else enhancePage();
   // Material emits on its initial page and after optional instant navigation.
   if (typeof document$ !== "undefined") document$.subscribe(() => {
-    if (viewer?.open) viewer.close();
+    if (viewer?.dialog.open) viewer.dialog.close();
     enhancePage();
   });
 })();

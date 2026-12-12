@@ -47,11 +47,11 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/community.css?v=4">
+      <link rel="stylesheet" href="../../assets/stylesheets/community.css?v=5">
     
       <link rel="stylesheet" href="../../assets/fonts/lxgw-wenkai-screen/font.css">
     
-      <link rel="stylesheet" href="../../assets/stylesheets/extra.css?v=24">
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css?v=25">
     
       <link rel="stylesheet" href="../../assets/stylesheets/motion.css?v=3">
     
@@ -393,7 +393,11 @@
     <video muted loop playsinline preload="none" poster="../../assets/media/reading-background-light-pexels.jpg" data-light-poster="../../assets/media/reading-background-light-pexels.jpg" data-src="../../assets/media/reading-background-light-pexels.mp4" data-dark-src="../../assets/media/reading-background.mp4" tabindex="-1"></video>
   </div>
   
-  <button class="kd-background-toggle" type="button" hidden>暂停背景</button>
+  <button class="kd-background-toggle kd-reading-tool" type="button" hidden>
+    <span aria-hidden="true" class="kd-play-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m-2 14.5 6-4.5-6-4.5z"/></svg></span>
+    <span aria-hidden="true" class="kd-pause-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 16V8h2v8zm-4 0V8h2v8zm3-14a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8 8 8 0 0 0-8-8"/></svg></span>
+    <span class="kd-background-label">播放背景</span>
+  </button>
 
       
         
@@ -2147,8 +2151,8 @@
     
     
     
-      <button class="kd-mobile-toc-open" type="button" aria-haspopup="dialog" aria-controls="kd-mobile-toc" hidden>
-        <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg></span>本页目录
+      <button class="kd-mobile-toc-open kd-reading-tool" aria-label="本页目录" title="本页目录" type="button" aria-haspopup="dialog" aria-controls="kd-mobile-toc" hidden>
+        <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg></span>
       </button>
       <dialog class="kd-mobile-toc" id="kd-mobile-toc" aria-labelledby="kd-mobile-toc-title">
         <header class="kd-mobile-toc__header">
@@ -2344,10 +2348,10 @@
 <h3 id="2agent">2.Agent详解<a class="headerlink" href="#2agent" title="Permanent link">&para;</a></h3>
 <h4 id="1agent_1">1、Agent能做什么<a class="headerlink" href="#1agent_1" title="Permanent link">&para;</a></h4>
 <p>得益于AI能力提升和Agent功能完善，现在顶尖的AI（gpt-6-astra）已经能够完成精美的3D建模（下图为blender中的3D模型）、PPT制作、代码编写和科研协作。</p>
-<p><img alt="image.png" src="../../assets/images/%E6%97%A5%E5%B8%B8%E7%BB%8F%E9%AA%8C%E5%88%86%E4%BA%AB/AI%E7%A7%91%E6%99%AE%E6%96%87%E6%A1%A3/%E5%9B%BE%E7%89%87%E5%92%8C%E9%99%84%E4%BB%B6/image%201.png" /></p>
+<p><img width="482" height="500" loading="eager" alt="image.png" src="../../assets/images/%E6%97%A5%E5%B8%B8%E7%BB%8F%E9%AA%8C%E5%88%86%E4%BA%AB/AI%E7%A7%91%E6%99%AE%E6%96%87%E6%A1%A3/%E5%9B%BE%E7%89%87%E5%92%8C%E9%99%84%E4%BB%B6/image%201.png" /></p>
 <p>以chatgpt桌面端（以前叫codex，OpenAI的Agent产品）为例，现在已经能够通过computer use功能完成十分复杂的电脑操作和浏览器操作。下面以chatgpt为例进行讲解。</p>
 <p>一般来说Agent产品的工作区域是以电脑文件夹为边界，我们可以选择一个电脑文件夹，并将相应的项目资料放入文件夹中，以便我们在进行对话时AI能够看到相应的资料，并做出针对性的回答、编辑和整理。</p>
-<p><img alt="image.png" src="../../assets/images/%E6%97%A5%E5%B8%B8%E7%BB%8F%E9%AA%8C%E5%88%86%E4%BA%AB/AI%E7%A7%91%E6%99%AE%E6%96%87%E6%A1%A3/%E5%9B%BE%E7%89%87%E5%92%8C%E9%99%84%E4%BB%B6/image.png" /></p>
+<p><img width="1904" height="1227" loading="lazy" alt="image.png" src="../../assets/images/%E6%97%A5%E5%B8%B8%E7%BB%8F%E9%AA%8C%E5%88%86%E4%BA%AB/AI%E7%A7%91%E6%99%AE%E6%96%87%E6%A1%A3/%E5%9B%BE%E7%89%87%E5%92%8C%E9%99%84%E4%BB%B6/image.png" /></p>
 <h4 id="2agent_1">2、Agent工作原理<a class="headerlink" href="#2agent_1" title="Permanent link">&para;</a></h4>
 <p>Agent就是如图中所示，不断循环、调用工具、进行思考来完成任务的。</p>
 <p>其中每一轮工具调用或思考都将全量回传整个上下文，前面提到AI是一个巨大的函数，我们每次都需要向函数中输入变量才能输出结果，一般来说AI模型的使用计费是按照上下文进行计费的，越长的上下文，每一次请求所耗费的金额越多。</p>
@@ -2577,7 +2581,7 @@
       
         <script src="../../assets/javascripts/motion.js?v=3"></script>
       
-        <script src="../../assets/javascripts/ui.js?v=6"></script>
+        <script src="../../assets/javascripts/ui.js?v=7"></script>
       
         <script src="../../assets/javascripts/analytics.js"></script>
       

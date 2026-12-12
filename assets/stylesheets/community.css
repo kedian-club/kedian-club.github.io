@@ -225,8 +225,13 @@
 .kd-comments iframe.giscus-frame { border: 0; }
 
 @media (max-width: 34em) {
-  .md-typeset .kd-forum-filters { gap: .1rem; }
-  .md-typeset .kd-forum-filters a { padding-inline: .4rem; font-size: .72rem; }
+  .md-typeset .kd-forum-filters {
+    display: grid;
+    grid-template-columns: auto repeat(2, minmax(0, 1fr));
+    gap: .12rem;
+  }
+  .md-typeset .kd-forum-filters a { padding-inline: .3rem; font-size: .72rem; }
+  .md-typeset .kd-forum-filters a:first-child { grid-row: span 2; padding-inline: .65rem; }
   .md-typeset .kd-forum-row { grid-template-columns: minmax(0, 1fr); gap: .25rem; padding-inline: .65rem; }
   .kd-forum-row-count { border-inline-start: 0; padding-inline-start: 0; }
   .md-typeset .kd-comments__links { align-items: flex-start; flex-direction: column; gap: 0; }

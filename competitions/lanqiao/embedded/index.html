@@ -47,11 +47,11 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/community.css?v=4">
+      <link rel="stylesheet" href="../../../assets/stylesheets/community.css?v=5">
     
       <link rel="stylesheet" href="../../../assets/fonts/lxgw-wenkai-screen/font.css">
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/extra.css?v=24">
+      <link rel="stylesheet" href="../../../assets/stylesheets/extra.css?v=25">
     
       <link rel="stylesheet" href="../../../assets/stylesheets/motion.css?v=3">
     
@@ -393,7 +393,11 @@
     <video muted loop playsinline preload="none" poster="../../../assets/media/reading-background-light-pexels.jpg" data-light-poster="../../../assets/media/reading-background-light-pexels.jpg" data-src="../../../assets/media/reading-background-light-pexels.mp4" data-dark-src="../../../assets/media/reading-background.mp4" tabindex="-1"></video>
   </div>
   
-  <button class="kd-background-toggle" type="button" hidden>暂停背景</button>
+  <button class="kd-background-toggle kd-reading-tool" type="button" hidden>
+    <span aria-hidden="true" class="kd-play-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m-2 14.5 6-4.5-6-4.5z"/></svg></span>
+    <span aria-hidden="true" class="kd-pause-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 16V8h2v8zm-4 0V8h2v8zm3-14a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8 8 8 0 0 0-8-8"/></svg></span>
+    <span class="kd-background-label">播放背景</span>
+  </button>
 
       
         
@@ -2560,8 +2564,8 @@
       
     
     
-      <button class="kd-mobile-toc-open" type="button" aria-haspopup="dialog" aria-controls="kd-mobile-toc" hidden>
-        <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg></span>本页目录
+      <button class="kd-mobile-toc-open kd-reading-tool" aria-label="本页目录" title="本页目录" type="button" aria-haspopup="dialog" aria-controls="kd-mobile-toc" hidden>
+        <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg></span>
       </button>
       <dialog class="kd-mobile-toc" id="kd-mobile-toc" aria-labelledby="kd-mobile-toc-title">
         <header class="kd-mobile-toc__header">
@@ -2736,7 +2740,7 @@
 <li>增加code分组，也要在魔术棒里添加路径</li>
 </ol>
 <h3 id="gpioled">GPIO、LED<a class="headerlink" href="#gpioled" title="Permanent link">&para;</a></h3>
-<p><img alt="Pasted image 20260329194458.png" src="../../../assets/images/Pasted%20image%2020260329194458.png" /></p>
+<p><img width="1805" height="665" loading="eager" alt="Pasted image 20260329194458.png" src="../../../assets/images/Pasted%20image%2020260329194458.png" /></p>
 <div class="language-c highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">show_led</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">led</span><span class="p">,</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">state</span><span class="p">)</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="p">{</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">HAL_GPIO_WritePin</span><span class="p">(</span><span class="n">GPIOD</span><span class="p">,</span><span class="n">GPIO_PIN_2</span><span class="p">,</span><span class="n">GPIO_PIN_SET</span><span class="p">);</span>
@@ -2757,7 +2761,7 @@
 如果不及时拉低 PD2（锁存数据），当调用 LCD 刷新函数时，LCD 的数据信号会传到 GPIOC，由于锁存器还是打开的，你的 <strong>LED 就会跟着 LCD 的数据乱闪</strong>。<strong><em>！！所以每次操作完LED就要立即将PD2拉低！</em></strong></p>
 <hr />
 <h3 id="_4">按键：<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
-<p><img alt="Pasted image 20260329194517.png" src="../../../assets/images/Pasted%20image%2020260329194517.png" /><br />
+<p><img width="2171" height="659" loading="lazy" alt="Pasted image 20260329194517.png" src="../../../assets/images/Pasted%20image%2020260329194517.png" /><br />
 <strong>初始化</strong>：PB0、1、2、PA0为上拉输入模式<br />
 当HAL_GPIO_ReadPin读到为0时，说明按键按下<br />
 <img alt="Pasted image 20260330201053.png" src="../../../assets/images/Pasted%20image%2020260330201053.png" width="516" /><br />
@@ -2889,7 +2893,7 @@
 </code></pre></div></p>
 <hr />
 <h3 id="lcd">LCD：<a class="headerlink" href="#lcd" title="Permanent link">&para;</a></h3>
-<p><img alt="Pasted image 20260329194525.png" src="../../../assets/images/Pasted%20image%2020260329194525.png" /><br />
+<p><img width="1349" height="974" loading="lazy" alt="Pasted image 20260329194525.png" src="../../../assets/images/Pasted%20image%2020260329194525.png" /><br />
 <strong>初始化：</strong><br />
 <em>将Src中lcd.c、Inc中fonts.h 还有 lcd.h文件复制到我们工程code里面</em><br />
 在官方给的LCD.c文件里已经帮你初始化过，无需再手动配置<br />
@@ -3138,7 +3142,7 @@ PSC 决定 CNT 的计数频率，ARR 决定计数回绕范围，也必须配置�
 <a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="p">}</span>
 </code></pre></div></p>
 <h4 id="555pwm">输入捕获555定时器产生的PWM波形<a class="headerlink" href="#555pwm" title="Permanent link">&para;</a></h4>
-<p><img alt="Pasted image 20260401115924.png" src="../../../assets/images/Pasted%20image%2020260401115924.png" /></p>
+<p><img width="848" height="180" loading="lazy" alt="Pasted image 20260401115924.png" src="../../../assets/images/Pasted%20image%2020260401115924.png" /></p>
 <p>555定时器通过R40变阻器产生不同频率的PWM，可用内部的PA15引脚来输入捕获<br />
 原理和上面一样<br />
 <img alt="Pasted image 20260401121219.png" src="../../../assets/images/Pasted%20image%2020260401121219.png" width="588" /><br />
@@ -3153,7 +3157,7 @@ PSC 决定 CNT 的计数频率，ARR 决定计数回绕范围，也必须配置�
 </code></pre></div></p>
 <hr />
 <h3 id="adc">ADC测量：<a class="headerlink" href="#adc" title="Permanent link">&para;</a></h3>
-<p><img alt="Pasted image 20260329194543.png" src="../../../assets/images/Pasted%20image%2020260329194543.png" /><br />
+<p><img width="202" height="161" loading="lazy" alt="Pasted image 20260329194543.png" src="../../../assets/images/Pasted%20image%2020260329194543.png" /><br />
 配图电位器接的是 PB12，不是 PB2。STM32G431 上将 PB12 配置为 ADC1_IN11，选择 IN11 Single-ended 模式（单端采样以模拟地为参考；差分采样测量指定正、负输入端的电压差）。<br />
 <img alt="Pasted image 20260401145538.png" src="../../../assets/images/Pasted%20image%2020260401145538.png" width="498" /><br />
 在 CubeMX 配置完成后会生成一个adc文件，编译一下，将这个adc.h文件放在我们headfile.h里面<br />
@@ -3177,7 +3181,7 @@ PSC 决定 CNT 的计数频率，ARR 决定计数回绕范围，也必须配置�
 <a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="w">        </span><span class="n">LCD_DisplayStringLine</span><span class="p">(</span><span class="n">Line8</span><span class="p">,(</span><span class="n">u8</span><span class="o">*</span><span class="p">)</span><span class="n">text</span><span class="p">);</span>
 </code></pre></div>
 <p>为什么是除以4096？<br />
-<img alt="Pasted image 20260305181736.png" src="../../../assets/images/Pasted%20image%2020260305181736.png" />、<br />
+<img width="646" height="106" loading="lazy" alt="Pasted image 20260305181736.png" src="../../../assets/images/Pasted%20image%2020260305181736.png" />、<br />
 因为这里ADC设置为12位量化<br />
 <a href="https://blog.csdn.net/weixin_72749746/article/details/137611347">https://blog.csdn.net/weixin_72749746/article/details/137611347</a><br />
 ADC 校准（在初始化完成、开始采样之前进行）：<br />
@@ -3266,7 +3270,7 @@ ADC 校准（在初始化完成、开始采样之前进行）：<br />
 </ul>
 <hr />
 <h3 id="dma">串口：（推荐使用DMA）<a class="headerlink" href="#dma" title="Permanent link">&para;</a></h3>
-<p><img alt="Pasted image 20260329194702.png" src="../../../assets/images/Pasted%20image%2020260329194702.png" /><br />
+<p><img width="848" height="126" loading="lazy" alt="Pasted image 20260329194702.png" src="../../../assets/images/Pasted%20image%2020260329194702.png" /><br />
 STM32G431 使用 USART1 时，此处应将 PA9 配置为 USART1_TX、PA10 配置为 USART1_RX，不是 PA10/PA11；Mode 选择 Asynchronous 异步通信，记得使能中断。<br />
 <img alt="Pasted image 20260401154241.png" src="../../../assets/images/Pasted%20image%2020260401154241.png" width="514" /></p>
 <h4 id="_8">发送字符串：<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h4>
@@ -3306,7 +3310,7 @@ STM32G431 使用 USART1 时，此处应将 PA9 配置为 USART1_TX、PA10 配置
 </li>
 </ul>
 <h4 id="_10">使用定时器接收字符串：<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h4>
-<p><img alt="Pasted image 20260329194713.png" src="../../../assets/images/Pasted%20image%2020260329194713.png" /><br />
+<p><img width="1021" height="390" loading="lazy" alt="Pasted image 20260329194713.png" src="../../../assets/images/Pasted%20image%2020260329194713.png" /><br />
 <strong><em>思路：以 8N1 为例，每个字符共 10bit，9600 波特率时约花费 1.04ms，不是 1.04s。超时判帧需要双方约定：每收到一个字节就清零计数，超过约定的空闲阈值后才认为一帧结束，不能仅因间隔超过 1.04ms 就认定字符串结束。下面 CNT&gt;=20 的实际时间取决于 TIM4 的计数频率，并且需要先启动定时器；配图串口为 115200，不能与 9600 的计算混用。</em></strong></p>
 <div class="language-c highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rec_data</span><span class="p">,</span><span class="n">count0</span><span class="p">;</span>
 <a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rec_flag</span><span class="p">;</span>
@@ -3357,8 +3361,8 @@ STM32G431 使用 USART1 时，此处应将 PA9 配置为 USART1_TX、PA10 配置
 <strong><em>！！！使用DMA会更简单更好用！！！</em></strong></p>
 <hr />
 <h3 id="eepromat24c02">eeprom—AT24C02<a class="headerlink" href="#eepromat24c02" title="Permanent link">&para;</a></h3>
-<p><img alt="Pasted image 20260329194722.png" src="../../../assets/images/Pasted%20image%2020260329194722.png" /><br />
-<img alt="Pasted image 20260329194729.png" src="../../../assets/images/Pasted%20image%2020260329194729.png" /><br />
+<p><img width="1039" height="110" loading="lazy" alt="Pasted image 20260329194722.png" src="../../../assets/images/Pasted%20image%2020260329194722.png" /><br />
+<img width="728" height="249" loading="lazy" alt="Pasted image 20260329194729.png" src="../../../assets/images/Pasted%20image%2020260329194729.png" /><br />
 AT24C02 的 7 位地址格式为 1010 A2 A1 A0，再加最低位读写位（读 1、写 0）。A2/A1/A0 全接地时，7 位地址是 0x50（1010000），总线上发送的写/读地址字节是 0xA0/0xA1；原来的 0101000 位序有误。<br />
 <div class="language-c highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="c1">//1是读取 0是写</span>
 <a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="kt">void</span><span class="w"> </span><span class="nf">eeprom_write</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">addr</span><span class="p">,</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">dat</span><span class="p">)</span>
@@ -3558,7 +3562,7 @@ AT24C02 的 7 位地址格式为 1010 A2 A1 A0，再加最低位读写位（读 
       
         <script src="../../../assets/javascripts/motion.js?v=3"></script>
       
-        <script src="../../../assets/javascripts/ui.js?v=6"></script>
+        <script src="../../../assets/javascripts/ui.js?v=7"></script>
       
         <script src="../../../assets/javascripts/analytics.js"></script>
       

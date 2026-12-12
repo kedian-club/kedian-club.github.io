@@ -47,11 +47,11 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/community.css?v=4">
+      <link rel="stylesheet" href="../../../assets/stylesheets/community.css?v=5">
     
       <link rel="stylesheet" href="../../../assets/fonts/lxgw-wenkai-screen/font.css">
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/extra.css?v=24">
+      <link rel="stylesheet" href="../../../assets/stylesheets/extra.css?v=25">
     
       <link rel="stylesheet" href="../../../assets/stylesheets/motion.css?v=3">
     
@@ -393,7 +393,11 @@
     <video muted loop playsinline preload="none" poster="../../../assets/media/reading-background-light-pexels.jpg" data-light-poster="../../../assets/media/reading-background-light-pexels.jpg" data-src="../../../assets/media/reading-background-light-pexels.mp4" data-dark-src="../../../assets/media/reading-background.mp4" tabindex="-1"></video>
   </div>
   
-  <button class="kd-background-toggle" type="button" hidden>暂停背景</button>
+  <button class="kd-background-toggle kd-reading-tool" type="button" hidden>
+    <span aria-hidden="true" class="kd-play-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m-2 14.5 6-4.5-6-4.5z"/></svg></span>
+    <span aria-hidden="true" class="kd-pause-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 16V8h2v8zm-4 0V8h2v8zm3-14a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8 8 8 0 0 0-8-8"/></svg></span>
+    <span class="kd-background-label">播放背景</span>
+  </button>
 
       
         
@@ -3052,8 +3056,8 @@
     
     
     
-      <button class="kd-mobile-toc-open" type="button" aria-haspopup="dialog" aria-controls="kd-mobile-toc" hidden>
-        <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg></span>本页目录
+      <button class="kd-mobile-toc-open kd-reading-tool" aria-label="本页目录" title="本页目录" type="button" aria-haspopup="dialog" aria-controls="kd-mobile-toc" hidden>
+        <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg></span>
       </button>
       <dialog class="kd-mobile-toc" id="kd-mobile-toc" aria-labelledby="kd-mobile-toc-title">
         <header class="kd-mobile-toc__header">
@@ -3314,7 +3318,7 @@
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">Ctrl</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="o">-</span><span class="w">            </span><span class="n">字体减小</span>
 </code></pre></div>
-<p><img alt="Pasted image 20261014192556.png" src="../../../assets/images/Pasted%20image%2020261014192556.png" /></p>
+<p><img width="1314" height="269" loading="eager" alt="Pasted image 20261014192556.png" src="../../../assets/images/Pasted%20image%2020261014192556.png" /></p>
 <p><em>同时还很建议大家配置一下这个，不然总会提示报错 就会很难受</em></p>
 <p><strong><em>夜间模式：</em></strong> <a href="https://blog.csdn.net/2401_84902961/article/details/147274181?fromshare=blogdetail&amp;sharetype=blogdetail&amp;sharerId=147274181&amp;sharerefer=PC&amp;sharesource=2603_95680718&amp;sharefrom=from_link">https://blog.csdn.net/2401_84902961/article/details/147274181?fromshare=blogdetail&amp;sharetype=blogdetail&amp;sharerId=147274181&amp;sharerefer=PC&amp;sharesource=2603_95680718&amp;sharefrom=from_link</a><br />
 我个人也很推荐改成夜间模式，爱护眼睛</p>
@@ -4364,7 +4368,7 @@ PID基础入门2/2 - Loren-zzi的文章 - 知乎<br />
 <a id="__codelineno-23-315" name="__codelineno-23-315" href="#__codelineno-23-315"></a>
 <a id="__codelineno-23-316" name="__codelineno-23-316" href="#__codelineno-23-316"></a><span class="p">}</span>
 </code></pre></div>
-<p><img alt="Pasted image 20261017141706.png" src="../../../assets/images/Pasted%20image%2020261017141706.png" /></p>
+<p><img width="1460" height="1057" loading="lazy" alt="Pasted image 20261017141706.png" src="../../../assets/images/Pasted%20image%2020261017141706.png" /></p>
 <p><img alt="" src="https://pic3.zhimg.com/v2-89f1c4d22dd6c7f3e3a6a9fc9f693f26_1440w.jpg" /></p>
 <p>这是八邻域爬完边线的样子</p>
 <h3 id="_9">四、提取边线<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
@@ -4962,7 +4966,7 @@ PID基础入门2/2 - Loren-zzi的文章 - 知乎<br />
 <li><strong>下拐点</strong>：比较 <span class="arithmatex">\(P_0-P_1\)</span> 与 <span class="arithmatex">\(P_2-P_1\)</span>，两个向量都从 <span class="arithmatex">\(P_1\)</span> 出发，筛选的是 <span class="arithmatex">\(P_1\)</span> 处夹角不超过 <span class="arithmatex">\(90^\circ\)</span> 的形状；它们的和为 <span class="arithmatex">\(P_0+P_2-2P_1\)</span>，用于判断两端点中点相对 <span class="arithmatex">\(P_1\)</span> 的位置。</li>
 <li><strong>上拐点</strong>：比较 <span class="arithmatex">\(P_1-P_0\)</span> 与 <span class="arithmatex">\(P_2-P_1\)</span>，筛选的是前后两段行进方向夹角不超过 <span class="arithmatex">\(90^\circ\)</span> 的形状，对应 <span class="arithmatex">\(P_1\)</span> 处夹角不小于 <span class="arithmatex">\(90^\circ\)</span>；它们的和为 <span class="arithmatex">\(P_2-P_0\)</span>，表示从 <span class="arithmatex">\(P_0\)</span> 到 <span class="arithmatex">\(P_2\)</span> 的整体位移。</li>
 </ul>
-<p><img alt="Pasted image 20261018201819.png" src="../../../assets/images/Pasted%20image%2020261018201819.png" /></p>
+<p><img width="600" height="535" loading="lazy" alt="Pasted image 20261018201819.png" src="../../../assets/images/Pasted%20image%2020261018201819.png" /></p>
 <p>最后还要结合坐标位置、方向等条件筛选，不能只凭点积就认定是拐点；符合条件后记录 <span class="arithmatex">\(P_1\)</span> 的坐标。</p>
 <p>以左下为例：</p>
 <div class="language-c highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="c1">// 判断条件分解：</span>
@@ -5723,7 +5727,7 @@ PID基础入门2/2 - Loren-zzi的文章 - 知乎<br />
       
         <script src="../../../assets/javascripts/motion.js?v=3"></script>
       
-        <script src="../../../assets/javascripts/ui.js?v=6"></script>
+        <script src="../../../assets/javascripts/ui.js?v=7"></script>
       
         <script src="../../../assets/javascripts/analytics.js"></script>
       
