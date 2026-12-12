@@ -151,6 +151,9 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const mobile = matchMedia('(max-width: 44.984375em)');
     const connection = navigator.connection;
+    // Keep the decorative video off the initial loading path.
+    let autoplayReady = false;
+    let autoplayTimer;
     let playRequested = false;
     let pausedByUser = false;
     try { pausedByUser = sessionStorage.getItem('kd-background-paused') === 'true'; } catch (_) {}
@@ -170,7 +173,7 @@
         video.load();
       }
       const slowConnection = connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType);
-      if (document.hidden || pausedByUser || (!playRequested && (reduced.matches || mobile.matches || slowConnection))) {
+      if (document.hidden || pausedByUser || (!playRequested && (!autoplayReady || reduced.matches || mobile.matches || slowConnection))) {
         video.pause();
         toggle.textContent = '播放背景';
         return;
@@ -198,7 +201,17 @@
     mobile.addEventListener('change', preferenceChanged);
     connection?.addEventListener('change', preferenceChanged);
     document.addEventListener('visibilitychange', sync);
+    const scheduleAutoplay = () => {
+      autoplayTimer = setTimeout(() => {
+        autoplayReady = true;
+        sync();
+      }, 2000);
+    };
+    if (document.readyState === 'complete') scheduleAutoplay();
+    else window.addEventListener('load', scheduleAutoplay, {once: true});
     backgroundCleanup = () => {
+      clearTimeout(autoplayTimer);
+      window.removeEventListener('load', scheduleAutoplay);
       generation++;
       video.pause();
       observer.disconnect();
